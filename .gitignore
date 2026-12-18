@@ -1,0 +1,11 @@
+temp_keys.txt
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.fastembed_cache/
+outputs/
+multirun/
+.DS_Store
+*.log

@@ -1,0 +1,36 @@
+defaults:
+  - _self_
+  - preset: baseline
+  - evaluation: default
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+data:
+  knowledge_path: data/knowledge.jsonl
+  service_state_path: data/service_state.json
+  cases_dev_path: data/cases_dev.jsonl
+  cases_eval_path: data/cases_eval.jsonl
+
+model:
+  temperature: 0.0
+  max_tokens: 1500
+  request_timeout_s: 45.0
+  max_steps: 5
+  max_repeat_tool_calls: 2
+  max_context_chars: 18000
+
+retrieval:
+  chunk_size: 650
+  chunk_overlap: 100
+  fetch_k: 10
+  top_k: 4
+  memory_top_k: 4
+  rerank_lexical_weight: 0.0
+
+runtime:
+  max_history_messages: 10
+  domain_timeout_s: 5.0
+  fastembed_cache_dir: .fastembed_cache

@@ -1,0 +1,11 @@
+.git/
+.venv/
+.fastembed_cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/
+outputs/
+multirun/
+temp_keys.txt
+.env

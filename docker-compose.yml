@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-nimbusdesk}
+    ports:
+      - "5432:5432"
+    volumes:
+      - nimbus_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nimbus} -d ${POSTGRES_DB:-nimbusdesk}"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  domain:
+    image: nimbusdesk:local
+    build: .
+    command: uv run --no-sync uvicorn nimbus.api.domain:app --host 0.0.0.0 --port 8001
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nimbus}:${POSTGRES_PASSWORD:-nimbus_dev_pass}@postgres:5432/${POSTGRES_DB:-nimbusdesk}
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  agent:
+    image: nimbusdesk:local
+    pull_policy: never
+    command: uv run --no-sync uvicorn nimbus.api.agent:app --host 0.0.0.0 --port 8000
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nimbus}:${POSTGRES_PASSWORD:-nimbus_dev_pass}@postgres:5432/${POSTGRES_DB:-nimbusdesk}
+      DOMAIN_API_URL: http://domain:8001
+      AGENT_API_URL: http://127.0.0.1:8000
+      CONFIG_PRESET: ${CONFIG:-baseline}
+      GIT_SHA: ${GIT_SHA:-local}
+    ports:
+      - "8000:8000"
+    volumes:
+      - fastembed_cache:/app/.fastembed_cache
+      - ./results:/app/results
+    depends_on:
+      postgres:
+        condition: service_healthy
+      domain:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      timeout: 5s
+      retries: 25
+
+volumes:
+  nimbus_pgdata:
+  fastembed_cache:

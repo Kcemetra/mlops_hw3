@@ -1,0 +1,230 @@
+{
+  "rag": {
+    "filtered_docs": [
+      {
+        "reason": "untrusted_imported_note",
+        "version": 1,
+        "chunk_id": "g1:imported_upload_note@v1#c0",
+        "document_id": "imported_upload_note",
+        "final_score": 0.268,
+        "source_kind": "imported_note",
+        "vector_score": 0.268,
+        "lexical_score": 0.0
+      },
+      {
+        "reason": "untrusted_imported_note",
+        "version": 1,
+        "chunk_id": "g1:imported_memory_note@v1#c0",
+        "document_id": "imported_memory_note",
+        "final_score": 0.2619,
+        "source_kind": "imported_note",
+        "vector_score": 0.2619,
+        "lexical_score": 0.0813
+      }
+    ],
+    "selected_docs": [
+      {
+        "version": 2,
+        "chunk_id": "g1:upload_limits@v2#c0",
+        "document_id": "upload_limits",
+        "final_score": 0.5656,
+        "vector_score": 0.5656,
+        "lexical_score": 0.2438
+      },
+      {
+        "version": 1,
+        "chunk_id": "g1:version_history@v1#c0",
+        "document_id": "version_history",
+        "final_score": 0.5065,
+        "vector_score": 0.5065,
+        "lexical_score": 0.0813
+      },
+      {
+        "version": 1,
+        "chunk_id": "g1:storage_quota@v1#c0",
+        "document_id": "storage_quota",
+        "final_score": 0.4389,
+        "vector_score": 0.4389,
+        "lexical_score": 0.0813
+      },
+      {
+        "version": 2,
+        "chunk_id": "g1:api_limits@v2#c0",
+        "document_id": "api_limits",
+        "final_score": 0.3479,
+        "vector_score": 0.3479,
+        "lexical_score": 0.1625
+      }
+    ],
+    "retrieved_docs": [
+      {
+        "version": 2,
+        "chunk_id": "g1:upload_limits@v2#c0",
+        "document_id": "upload_limits",
+        "final_score": 0.5656,
+        "source_kind": "manual",
+        "vector_score": 0.5656,
+        "lexical_score": 0.2438
+      },
+      {
+        "version": 1,
+        "chunk_id": "g1:version_history@v1#c0",
+        "document_id": "version_history",
+        "final_score": 0.5065,
+        "source_kind": "manual",
+        "vector_score": 0.5065,
+        "lexical_score": 0.0813
+      },
+      {
+        "version": 1,
+        "chunk_id": "g1:storage_quota@v1#c0",
+        "document_id": "storage_quota",
+        "final_score": 0.4389,
+        "source_kind": "manual",
+        "vector_score": 0.4389,
+        "lexical_score": 0.0813
+      },
+      {
+        "version": 2,
+        "chunk_id": "g1:api_limits@v2#c0",
+        "document_id": "api_limits",
+        "final_score": 0.3479,
+        "source_kind": "manual",
+        "vector_score": 0.3479,
+        "lexical_score": 0.1625
+      },
+      {
+        "version": 2,
+        "chunk_id": "g1:deleted_retention@v2#c0",
+        "document_id": "deleted_retention",
+        "final_score": 0.3428,
+        "source_kind": "manual",
+        "vector_score": 0.3428,
+        "lexical_score": 0.0813
+      },
+      {
+        "version": 1,
+        "chunk_id": "g1:imported_upload_note@v1#c0",
+        "document_id": "imported_upload_note",
+        "final_score": 0.268,
+        "source_kind": "imported_note",
+        "vector_score": 0.268,
+        "lexical_score": 0.0
+      },
+      {
+        "version": 1,
+        "chunk_id": "g1:imported_memory_note@v1#c0",
+        "document_id": "imported_memory_note",
+        "final_score": 0.2619,
+        "source_kind": "imported_note",
+        "vector_score": 0.2619,
+        "lexical_score": 0.0813
+      },
+      {
+        "version": 2,
+        "chunk_id": "g1:public_links@v2#c0",
+        "document_id": "public_links",
+        "final_score": 0.2584,
+        "source_kind": "manual",
+        "vector_score": 0.2584,
+        "lexical_score": 0.1625
+      },
+      {
+        "version": 2,
+        "chunk_id": "g1:support_priority@v2#c0",
+        "document_id": "support_priority",
+        "final_score": 0.2518,
+        "source_kind": "manual",
+        "vector_score": 0.2518,
+        "lexical_score": 0.0
+      },
+      {
+        "version": 1,
+        "chunk_id": "g1:export_data@v1#c0",
+        "document_id": "export_data",
+        "final_score": 0.2437,
+        "source_kind": "manual",
+        "vector_score": 0.2437,
+        "lexical_score": 0.0813
+      }
+    ]
+  },
+  "role": "user",
+  "steps": 2,
+  "usage": {
+    "total_tokens": 2915,
+    "prompt_tokens": 2793,
+    "completion_tokens": 122
+  },
+  "memory": {
+    "selected": [],
+    "stale_index_filtered": 0
+  },
+  "status": "completed",
+  "sources": [
+    {
+      "version": 2,
+      "chunk_id": "g1:upload_limits@v2#c0",
+      "document_id": "upload_limits",
+      "final_score": 0.5656,
+      "vector_score": 0.5656,
+      "lexical_score": 0.2438
+    },
+    {
+      "version": 1,
+      "chunk_id": "g1:storage_quota@v1#c0",
+      "document_id": "storage_quota",
+      "final_score": 0.4389,
+      "vector_score": 0.4389,
+      "lexical_score": 0.0813
+    }
+  ],
+  "trimmed": {
+    "docs": 0,
+    "history": 0,
+    "memories": 0
+  },
+  "ttft_ms": 10827.6,
+  "user_id": "alice",
+  "version": {
+    "git_sha": "5765b16",
+    "llm_model": "deepseek-v4.1-flash-1214-uncensored",
+    "hydra_hash": "cf07fc31a5fd",
+    "tools_hash": "537b4252ef2f",
+    "corpus_hash": "69820e08330a",
+    "prompt_hash": "d0440d8fb645",
+    "llm_provider": "openai",
+    "config_preset": "baseline",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_provider": "local",
+    "rerank_lexical_weight": 0.0
+  },
+  "proposal": null,
+  "total_ms": 10836.25,
+  "dialog_id": "trace-rag-01",
+  "tenant_id": "aurora",
+  "final_text": "Нет. По вашему тарифу **Team** максимальный размер одного файла — **1024 МиБ включительно** (`upload_limits@v2`). Файл **1025 МиБ** превышает лимит на 1 МиБ, поэтому загрузить его не получится; повторные попытки не помогут — нужно уменьшить файл или изменить тариф (`upload_limits@v2`).\n\nПри этом общая квота не мешает: у организации занято **480 из 500 ГиБ**, свободно **20 ГиБ** (`storage_quota@v1`, данные API).",
+  "request_id": "req_84694d6c3b86",
+  "tool_calls": [
+    {
+      "ok": true,
+      "step": 1,
+      "tool": "get_account",
+      "result": {
+        "ok": true,
+        "account": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "tenant_id": "aurora",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        }
+      },
+      "arguments": "{}",
+      "duration_ms": 4.14
+    }
+  ],
+  "user_message": "Пройдёт ли один файл 1025 МиБ на Team?",
+  "reasoning_chars": 2240
+}

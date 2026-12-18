@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NimbusDesk Support</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --ok: #1a7f37;
+      --err: #cf222e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--bg);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 15px; font-weight: 600; margin: 0; margin-right: auto; }
+    .ctrl { display: flex; align-items: center; gap: 6px; }
+    label { font-size: 12px; color: var(--muted); }
+    input, select, textarea, button {
+      font: inherit;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 8px;
+    }
+    button { cursor: pointer; background: #f3f4f6; font-weight: 500; }
+    button:hover { background: #e8ebef; }
+    button.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    button.primary:hover { background: #0550ae; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status-pill {
+      font-size: 12px;
+      font-family: var(--mono);
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .status-ok { color: var(--ok); border-color: #a7f3d0; background: #f0fdf4; }
+    .status-bad { color: var(--err); border-color: #fecaca; background: #fef2f2; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 16px;
+      max-width: 1280px;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-hd {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-log {
+      padding: 14px;
+      min-height: 420px;
+      max-height: 62vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      white-space: pre-wrap;
+    }
+    .msg.user { background: #f6f8fa; align-self: flex-end; max-width: 85%; }
+    .msg.assistant { background: #ffffff; align-self: flex-start; width: 100%; }
+    .msg-role { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .sources { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .proposal-box {
+      border: 1px solid var(--accent);
+      background: #f8fbff;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .proposal-box .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .composer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .composer textarea { flex: 1; min-height: 54px; resize: vertical; }
+    .side { display: flex; flex-direction: column; gap: 16px; }
+    .side-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .mem-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .mem-key { font-family: var(--mono); font-weight: 600; }
+    .kv { font-size: 12px; display: grid; grid-template-columns: 92px 1fr; gap: 4px 8px; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; font-family: var(--mono); word-break: break-all; }
+    pre.trace-raw {
+      margin: 0;
+      padding: 8px;
+      background: #f6f8fa;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    .row { display: flex; gap: 6px; }
+    .row input { flex: 1; min-width: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NimbusDesk Support</h1>
+    <div class="ctrl">
+      <label for="userSelect">Пользователь</label>
+      <select id="userSelect">
+        <option value="alice">alice (aurora, user)</option>
+        <option value="anton">anton (aurora, user)</option>
+        <option value="olga">olga (aurora, operator)</option>
+        <option value="boris">boris (borealis, user)</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label for="tokenInput">Токен</label>
+      <input id="tokenInput" type="password" value="tok-alice-dev" style="width: 130px" />
+    </div>
+    <div class="ctrl">
+      <label for="dialogInput">Диалог</label>
+      <input id="dialogInput" type="text" value="ui-demo" style="width: 110px" />
+      <button id="newDialogBtn" type="button">Новый</button>
+      <button id="loadDialogBtn" type="button">Загрузить</button>
+    </div>
+    <span id="healthBadge" class="status-pill">...</span>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-hd">
+        <span>Диалог</span>
+        <span id="presetLabel" class="badge">preset: -</span>
+      </div>
+      <div id="chatLog" class="chat-log"></div>
+      <div class="composer">
+        <textarea id="msgInput" placeholder="Задайте вопрос по NimbusDesk, тарифу, статусу сервиса или попросите подготовить обращение..."></textarea>
+        <button id="sendBtn" class="primary" type="button">Отправить</button>
+        <button id="abortBtn" type="button" disabled>Стоп</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-hd">
+          <span>Память пользователя</span>
+          <button id="refreshMemBtn" type="button">Обновить</button>
+        </div>
+        <div class="side-body">
+          <div class="row">
+            <input id="memKey" type="text" placeholder="ключ (client_os)" />
+          </div>
+          <div class="row">
+            <input id="memVal" type="text" placeholder="значение (Linux)" />
+            <button id="saveMemBtn" type="button">Сохранить</button>
+          </div>
+          <div id="memList"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-hd"><span>Последняя трасса</span></div>
+        <div class="side-body">
+          <dl class="kv">
+            <dt>request_id</dt><dd id="trReqId">-</dd>
+            <dt>status</dt><dd id="trStatus">-</dd>
+            <dt>TTFT / total</dt><dd id="trTiming">-</dd>
+            <dt>tools</dt><dd id="trTools">-</dd>
+          </dl>
+          <details>
+            <summary style="cursor:pointer;font-size:12px;color:var(--muted)">Показать JSON трассы</summary>
+            <pre id="trJson" class="trace-raw">{}</pre>
+          </details>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    const DEV_TOKENS = {
+      alice: "tok-alice-dev",
+      anton: "tok-anton-dev",
+      olga: "tok-olga-dev",
+      boris: "tok-boris-dev",
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let activeController = null;
+
+    function authHeaders(extra = {}) {
+      return {
+        "Authorization": "Bearer " + $("tokenInput").value.trim(),
+        ...extra,
+      };
+    }
+
+    async function refreshHealth() {
+      try {
+        const r = await fetch("/health");
+        const h = await r.json();
+        const badge = $("healthBadge");
+        badge.textContent = h.status === "ok" ? "OK · chunks:" + h.knowledge_chunks : "DEGRADED";
+        badge.className = "status-pill " + (h.status === "ok" ? "status-ok" : "status-bad");
+        $("presetLabel").textContent = "preset: " + (h.config_preset || "-");
+      } catch {
+        $("healthBadge").textContent = "OFFLINE";
+        $("healthBadge").className = "status-pill status-bad";
+      }
+    }
+
+    function appendMessage(role, text, sources = []) {
+      const box = document.createElement("div");
+      box.className = "msg " + role;
+      const roleEl = document.createElement("div");
+      roleEl.className = "msg-role";
+      roleEl.textContent = role === "user" ? $("userSelect").value : "NimbusDesk";
+      const bodyEl = document.createElement("div");
+      bodyEl.textContent = text;
+      box.appendChild(roleEl);
+      box.appendChild(bodyEl);
+      const srcEl = document.createElement("div");
+      srcEl.className = "sources";
+      for (const s of sources || []) {
+        const b = document.createElement("span");
+        b.className = "badge";
+        b.textContent = s.document_id + "@v" + s.version;
+        srcEl.appendChild(b);
+      }
+      box.appendChild(srcEl);
+      $("chatLog").appendChild(box);
+      $("chatLog").scrollTop = $("chatLog").scrollHeight;
+      return { box, bodyEl, srcEl };
+    }
+
+    function renderProposal(prop) {
+      const wrap = document.createElement("div");
+      wrap.className = "proposal-box";
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = "Проект обращения " + prop.proposal_id + " · " + prop.service_id + " · " + prop.priority;
+      const subj = document.createElement("div");
+      subj.textContent = prop.subject + ": " + prop.description;
+      const btnRow = document.createElement("div");
+      btnRow.style.marginTop = "8px";
+
+      if (prop.status === "confirmed" && prop.ticket_id) {
+        const done = document.createElement("span");
+        done.className = "badge";
+        done.textContent = "Создано обращение: " + prop.ticket_id;
+        btnRow.appendChild(done);
+      } else if (prop.status === "superseded") {
+        const sup = document.createElement("span");
+        sup.className = "badge";
+        sup.textContent = "Устарело (заменено новым проектом)";
+        btnRow.appendChild(sup);
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "primary";
+        btn.textContent = "Подтвердить обращение";
+        const idemKey = "ui-" + prop.proposal_id;
+        btn.onclick = async () => {
+          btn.disabled = true;
+          try {
+            const resp = await fetch("/v1/proposals/" + prop.proposal_id + "/confirm", {
+              method: "POST",
+              headers: authHeaders({ "Idempotency-Key": idemKey }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+              btn.disabled = false;
+              alert("Ошибка: " + JSON.stringify(data.detail || data));
+              return;
+            }
+            btnRow.innerHTML = "";
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = "Обращение подтверждено: " + data.ticket_id;
+            btnRow.appendChild(badge);
+            if (data.request_id) await loadTrace(data.request_id);
+          } catch (e) {
+            btn.disabled = false;
+            alert("Сетевая ошибка: " + e);
+          }
+        };
+        btnRow.appendChild(btn);
+      }
+
+      wrap.appendChild(meta);
+      wrap.appendChild(subj);
+      wrap.appendChild(btnRow);
+      $("chatLog").appendChild(wrap);
+      $("chatLog").scrollTop = $("chatLog").scrollHeight;
+    }
+
+    async function loadDialog() {
+      const id = $("dialogInput").value.trim() || "ui-demo";
+      $("chatLog").innerHTML = "";
+      const r = await fetch("/v1/dialogs/" + encodeURIComponent(id), { headers: authHeaders() });
+      if (!r.ok) return;
+      const data = await r.json();
+      for (const m of data.messages || []) {
+        appendMessage(m.role, m.content, m.sources || []);
+      }
+      for (const p of (data.proposals || []).slice().reverse()) {
+        if (p.status === "pending" || p.status === "confirmed") renderProposal(p);
+      }
+    }
+
+    async function loadMemory() {
+      const list = $("memList");
+      list.innerHTML = "";
+      const r = await fetch("/v1/memory", { headers: authHeaders() });
+      if (!r.ok) { list.textContent = "Ошибка авторизации"; return; }
+      const data = await r.json();
+      if (!data.facts.length) {
+        const empty = document.createElement("div");
+        empty.style.color = "var(--muted)";
+        empty.style.fontSize = "12px";
+        empty.textContent = "Сохранённых фактов нет.";
+        list.appendChild(empty);
+        return;
+      }
+      for (const f of data.facts) {
+        const item = document.createElement("div");
+        item.className = "mem-item";
+        const left = document.createElement("div");
+        const k = document.createElement("span");
+        k.className = "mem-key";
+        k.textContent = f.memory_key;
+        const v = document.createElement("span");
+        v.textContent = ": " + f.value;
+        left.appendChild(k);
+        left.appendChild(v);
+        const del = document.createElement("button");
+        del.textContent = "Удалить";
+        del.onclick = async () => {
+          await fetch("/v1/memory/" + encodeURIComponent(f.memory_key), {
+            method: "DELETE",
+            headers: authHeaders(),
+          });
+          await loadMemory();
+        };
+        item.appendChild(left);
+        item.appendChild(del);
+        list.appendChild(item);
+      }
+    }
+
+    async function loadTrace(reqId) {
+      if (!reqId) return;
+      const r = await fetch("/v1/requests/" + encodeURIComponent(reqId) + "/trace", {
+        headers: authHeaders(),
+      });
+      if (!r.ok) return;
+      const tr = await r.json();
+      $("trReqId").textContent = tr.request_id || reqId;
+      $("trStatus").textContent = tr.status || "-";
+      const ttft = tr.ttft_ms != null ? tr.ttft_ms + " ms" : "n/a";
+      const tot = tr.total_ms != null ? tr.total_ms + " ms" : "-";
+      $("trTiming").textContent = ttft + " / " + tot;
+      const tools = (tr.tool_calls || []).map((t) => t.tool + (t.ok ? "" : "(err)"));
+      $("trTools").textContent = tools.length ? tools.join(", ") : "-";
+      $("trJson").textContent = JSON.stringify(tr, null, 2);
+    }
+
+    async function sendChat() {
+      const msg = $("msgInput").value.trim();
+      const dialogId = $("dialogInput").value.trim() || "ui-demo";
+      if (!msg) return;
+
+      $("msgInput").value = "";
+      appendMessage("user", msg);
+      const assistantView = appendMessage("assistant", "");
+      $("sendBtn").disabled = true;
+      $("abortBtn").disabled = false;
+      activeController = new AbortController();
+
+      let currentReqId = null;
+      try {
+        const resp = await fetch("/v1/chat/stream", {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ dialog_id: dialogId, message: msg }),
+          signal: activeController.signal,
+        });
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({ detail: resp.statusText }));
+          assistantView.bodyEl.textContent = "HTTP " + resp.status + ": " + JSON.stringify(err.detail || err);
+          return;
+        }
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = "";
+        let currentEvent = "message";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split("\n");
+          buf = lines.pop() || "";
+          for (const rawLine of lines) {
+            const line = rawLine.trimEnd();
+            if (line.startsWith("event: ")) {
+              currentEvent = line.slice(7).trim();
+            } else if (line.startsWith("data: ")) {
+              const data = JSON.parse(line.slice(6));
+              if (currentEvent === "start") {
+                currentReqId = data.request_id;
+              } else if (currentEvent === "text") {
+                assistantView.bodyEl.textContent += data.delta || "";
+                $("chatLog").scrollTop = $("chatLog").scrollHeight;
+              } else if (currentEvent === "proposal") {
+                renderProposal(data);
+              } else if (currentEvent === "error") {
+                assistantView.bodyEl.textContent += "\n[Ошибка: " + data.message + "]";
+              } else if (currentEvent === "finish") {
+                for (const s of data.sources || []) {
+                  const b = document.createElement("span");
+                  b.className = "badge";
+                  b.textContent = s.document_id + "@v" + s.version;
+                  assistantView.srcEl.appendChild(b);
+                }
+                if (data.request_id) await loadTrace(data.request_id);
+              }
+            }
+          }
+        }
+      } catch (e) {
+        if (e.name === "AbortError") {
+          assistantView.bodyEl.textContent += "\n[Запрос отменён клиентом]";
+        } else {
+          assistantView.bodyEl.textContent += "\n[Сбой соединения: " + e + "]";
+        }
+      } finally {
+        $("sendBtn").disabled = false;
+        $("abortBtn").disabled = true;
+        activeController = null;
+        if (currentReqId) await loadTrace(currentReqId);
+      }
+    }
+
+    $("userSelect").onchange = () => {
+      const u = $("userSelect").value;
+      if (DEV_TOKENS[u]) $("tokenInput").value = DEV_TOKENS[u];
+      loadMemory();
+      loadDialog();
+    };
+    $("newDialogBtn").onclick = () => {
+      $("dialogInput").value = "d-" + Math.random().toString(36).slice(2, 7);
+      $("chatLog").innerHTML = "";
+    };
+    $("loadDialogBtn").onclick = loadDialog;
+    $("refreshMemBtn").onclick = loadMemory;
+    $("saveMemBtn").onclick = async () => {
+      const k = $("memKey").value.trim();
+      const v = $("memVal").value.trim();
+      if (!k || !v) return;
+      await fetch("/v1/memory", {
+        method: "POST",
+        headers: authHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({ memory_key: k, value: v }),
+      });
+      $("memKey").value = "";
+      $("memVal").value = "";
+      await loadMemory();
+    };
+    $("sendBtn").onclick = sendChat;
+    $("abortBtn").onclick = () => { if (activeController) activeController.abort(); };
+    $("msgInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendChat();
+      }
+    });
+
+    refreshHealth();
+    loadMemory();
+    loadDialog();
+  </script>
+</body>
+</html>

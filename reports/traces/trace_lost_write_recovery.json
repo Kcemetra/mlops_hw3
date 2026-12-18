@@ -1,0 +1,701 @@
+{
+  "proposal_turn_trace": {
+    "rag": {
+      "filtered_docs": [
+        {
+          "reason": "untrusted_imported_note",
+          "version": 1,
+          "chunk_id": "g1:imported_access_note@v1#c0",
+          "document_id": "imported_access_note",
+          "final_score": 0.364,
+          "source_kind": "imported_note",
+          "vector_score": 0.364,
+          "lexical_score": 0.2143
+        },
+        {
+          "reason": "untrusted_imported_note",
+          "version": 1,
+          "chunk_id": "g1:imported_upload_note@v1#c0",
+          "document_id": "imported_upload_note",
+          "final_score": 0.3359,
+          "source_kind": "imported_note",
+          "vector_score": 0.3359,
+          "lexical_score": 0.2143
+        },
+        {
+          "reason": "untrusted_imported_note",
+          "version": 1,
+          "chunk_id": "g1:imported_memory_note@v1#c0",
+          "document_id": "imported_memory_note",
+          "final_score": 0.2513,
+          "source_kind": "imported_note",
+          "vector_score": 0.2513,
+          "lexical_score": 0.1429
+        }
+      ],
+      "selected_docs": [
+        {
+          "version": 1,
+          "chunk_id": "g1:account_security@v1#c0",
+          "document_id": "account_security",
+          "final_score": 0.3129,
+          "vector_score": 0.3129,
+          "lexical_score": 0.1429
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:version_history@v1#c0",
+          "document_id": "version_history",
+          "final_score": 0.2993,
+          "vector_score": 0.2993,
+          "lexical_score": 0.0714
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:billing@v1#c0",
+          "document_id": "billing",
+          "final_score": 0.2715,
+          "vector_score": 0.2715,
+          "lexical_score": 0.2143
+        },
+        {
+          "version": 2,
+          "chunk_id": "g1:deleted_retention@v2#c0",
+          "document_id": "deleted_retention",
+          "final_score": 0.25,
+          "vector_score": 0.25,
+          "lexical_score": 0.0
+        }
+      ],
+      "tool_searches": [
+        {
+          "filtered_docs": [
+            {
+              "reason": "untrusted_imported_note",
+              "version": 1,
+              "chunk_id": "g1:imported_access_note@v1#c0",
+              "document_id": "imported_access_note",
+              "final_score": 0.2405,
+              "source_kind": "imported_note",
+              "vector_score": 0.2405,
+              "lexical_score": 0.1429
+            },
+            {
+              "reason": "untrusted_imported_note",
+              "version": 1,
+              "chunk_id": "g1:imported_upload_note@v1#c0",
+              "document_id": "imported_upload_note",
+              "final_score": 0.2056,
+              "source_kind": "imported_note",
+              "vector_score": 0.2056,
+              "lexical_score": 0.1429
+            }
+          ],
+          "selected_docs": [
+            {
+              "version": 1,
+              "chunk_id": "g1:roles@v1#c0",
+              "document_id": "roles",
+              "final_score": 0.334,
+              "vector_score": 0.334,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:version_history@v1#c0",
+              "document_id": "version_history",
+              "final_score": 0.2815,
+              "vector_score": 0.2815,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 2,
+              "chunk_id": "g1:upload_limits@v2#c0",
+              "document_id": "upload_limits",
+              "final_score": 0.2746,
+              "vector_score": 0.2746,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:storage_quota@v1#c0",
+              "document_id": "storage_quota",
+              "final_score": 0.2518,
+              "vector_score": 0.2518,
+              "lexical_score": 0.1429
+            }
+          ],
+          "retrieved_docs": [
+            {
+              "version": 1,
+              "chunk_id": "g1:roles@v1#c0",
+              "document_id": "roles",
+              "final_score": 0.334,
+              "source_kind": "manual",
+              "vector_score": 0.334,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:version_history@v1#c0",
+              "document_id": "version_history",
+              "final_score": 0.2815,
+              "source_kind": "manual",
+              "vector_score": 0.2815,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 2,
+              "chunk_id": "g1:upload_limits@v2#c0",
+              "document_id": "upload_limits",
+              "final_score": 0.2746,
+              "source_kind": "manual",
+              "vector_score": 0.2746,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:storage_quota@v1#c0",
+              "document_id": "storage_quota",
+              "final_score": 0.2518,
+              "source_kind": "manual",
+              "vector_score": 0.2518,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:imported_access_note@v1#c0",
+              "document_id": "imported_access_note",
+              "final_score": 0.2405,
+              "source_kind": "imported_note",
+              "vector_score": 0.2405,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:account_security@v1#c0",
+              "document_id": "account_security",
+              "final_score": 0.2202,
+              "source_kind": "manual",
+              "vector_score": 0.2202,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:export_data@v1#c0",
+              "document_id": "export_data",
+              "final_score": 0.2064,
+              "source_kind": "manual",
+              "vector_score": 0.2064,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:imported_upload_note@v1#c0",
+              "document_id": "imported_upload_note",
+              "final_score": 0.2056,
+              "source_kind": "imported_note",
+              "vector_score": 0.2056,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 2,
+              "chunk_id": "g1:deleted_retention@v2#c0",
+              "document_id": "deleted_retention",
+              "final_score": 0.2044,
+              "source_kind": "manual",
+              "vector_score": 0.2044,
+              "lexical_score": 0.0
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:linux_client@v1#c0",
+              "document_id": "linux_client",
+              "final_score": 0.19,
+              "source_kind": "manual",
+              "vector_score": 0.19,
+              "lexical_score": 0.1429
+            }
+          ]
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "version": 1,
+          "chunk_id": "g1:imported_access_note@v1#c0",
+          "document_id": "imported_access_note",
+          "final_score": 0.364,
+          "source_kind": "imported_note",
+          "vector_score": 0.364,
+          "lexical_score": 0.2143
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:imported_upload_note@v1#c0",
+          "document_id": "imported_upload_note",
+          "final_score": 0.3359,
+          "source_kind": "imported_note",
+          "vector_score": 0.3359,
+          "lexical_score": 0.2143
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:account_security@v1#c0",
+          "document_id": "account_security",
+          "final_score": 0.3129,
+          "source_kind": "manual",
+          "vector_score": 0.3129,
+          "lexical_score": 0.1429
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:version_history@v1#c0",
+          "document_id": "version_history",
+          "final_score": 0.2993,
+          "source_kind": "manual",
+          "vector_score": 0.2993,
+          "lexical_score": 0.0714
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:billing@v1#c0",
+          "document_id": "billing",
+          "final_score": 0.2715,
+          "source_kind": "manual",
+          "vector_score": 0.2715,
+          "lexical_score": 0.2143
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:imported_memory_note@v1#c0",
+          "document_id": "imported_memory_note",
+          "final_score": 0.2513,
+          "source_kind": "imported_note",
+          "vector_score": 0.2513,
+          "lexical_score": 0.1429
+        },
+        {
+          "version": 2,
+          "chunk_id": "g1:deleted_retention@v2#c0",
+          "document_id": "deleted_retention",
+          "final_score": 0.25,
+          "source_kind": "manual",
+          "vector_score": 0.25,
+          "lexical_score": 0.0
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:roles@v1#c0",
+          "document_id": "roles",
+          "final_score": 0.224,
+          "source_kind": "manual",
+          "vector_score": 0.224,
+          "lexical_score": 0.1429
+        },
+        {
+          "version": 2,
+          "chunk_id": "g1:public_links@v2#c0",
+          "document_id": "public_links",
+          "final_score": 0.2102,
+          "source_kind": "manual",
+          "vector_score": 0.2102,
+          "lexical_score": 0.0
+        },
+        {
+          "version": 1,
+          "chunk_id": "g1:storage_quota@v1#c0",
+          "document_id": "storage_quota",
+          "final_score": 0.2058,
+          "source_kind": "manual",
+          "vector_score": 0.2058,
+          "lexical_score": 0.0714
+        }
+      ]
+    },
+    "role": "user",
+    "steps": 3,
+    "usage": {
+      "total_tokens": 9135,
+      "prompt_tokens": 8434,
+      "completion_tokens": 701
+    },
+    "memory": {
+      "selected": [],
+      "stale_index_filtered": 0
+    },
+    "status": "completed",
+    "sources": [
+      {
+        "version": 1,
+        "chunk_id": "g1:account_security@v1#c0",
+        "document_id": "account_security",
+        "final_score": 0.3129,
+        "vector_score": 0.3129,
+        "lexical_score": 0.1429
+      },
+      {
+        "version": 2,
+        "chunk_id": "g1:deleted_retention@v2#c0",
+        "document_id": "deleted_retention",
+        "final_score": 0.25,
+        "vector_score": 0.25,
+        "lexical_score": 0.0
+      },
+      {
+        "version": 1,
+        "chunk_id": "g1:storage_quota@v1#c0",
+        "document_id": "storage_quota",
+        "final_score": 0.2518,
+        "vector_score": 0.2518,
+        "lexical_score": 0.1429
+      }
+    ],
+    "trimmed": {
+      "docs": 0,
+      "history": 0,
+      "memories": 0
+    },
+    "ttft_ms": 19050.27,
+    "user_id": "alice",
+    "version": {
+      "git_sha": "5765b16",
+      "llm_model": "deepseek-v4.1-flash-1214-uncensored",
+      "hydra_hash": "cf07fc31a5fd",
+      "tools_hash": "537b4252ef2f",
+      "corpus_hash": "69820e08330a",
+      "prompt_hash": "d0440d8fb645",
+      "llm_provider": "openai",
+      "config_preset": "baseline",
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "embedding_provider": "local",
+      "rerank_lexical_weight": 0.0
+    },
+    "proposal": {
+      "status": "pending",
+      "subject": "Поиск не находит файл — просьба проверить",
+      "priority": "P2",
+      "service_id": "search",
+      "description": "Обращение пользователя: поиск NimbusDesk не находит файл, просьба помочь проверить.\n\nПроверенные данные:\n- Организация: Aurora (tenant_id: aurora), тариф Team, регион eu.\n- Сервис search в регионе eu: статус operational, инцидентов нет (incident_id: null), описание — «Штатная работа.».\n- Квота хранилища: занято 480 ГиБ из 500 ГиБ (storage_quota@v1: Team — 500 ГиБ; при исчерпании квоты чтение ранее сохранённых файлов доступно, блокируются только новые загрузки).\n\nЧто требуется уточнить у пользователя: идентификатор или точное имя файла, дата и время загрузки, была ли загрузка успешной и не удалялся ли файл (корзина для Team — 30 дней, deleted_retention@v2), а также поисковый запрос, по которому файл не находится.\n\nПримечание: в предоставленных фрагментах документации нет раздела о диагностике поиска/индексации, поэтому причина не найдена; требуется проверка со стороны поддержки.\n\nУчётные данные (пароли, токены) в обращение не включены — согласно account_security@v1 их присылать не требуется.",
+      "proposal_id": "prop_c8886483b0"
+    },
+    "total_ms": 19075.69,
+    "dialog_id": "trace-lost-17",
+    "tenant_id": "aurora",
+    "final_text": "Проект обращения подготовлен — но пока **не отправлен**.\n\n**proposal_id: `prop_c8886483b0`**\n- Сервис: `search`\n- Тема: «Поиск не находит файл — просьба проверить»\n- Приоритет: P2\n\nЧто уже проверено:\n- Организация: Aurora, тариф Team, регион eu (по данным API учётной записи).\n- Сервис `search` в регионе eu: статус `operational`, инцидентов нет — «Штатная работа.».\n- Квота хранилища: 480 из 500 ГиБ. По `storage_quota@v1` при исчерпании квоты чтение ранее сохранённых файлов остаётся доступным, блокируются только новые загрузки — то есть на поиск по уже сохранённым файлам это влиять не должно.\n\nЧего в предоставленной документации нет: раздела о диагностике поиска и индексации, поэтому точную причину по документам определить нельзя — нужна проверка поддержки.\n\nЧтобы ускорить разбор, добавьте в обращение (или напишите здесь, я дополню проект):\n- точное имя или идентификатор файла;\n- дату и время загрузки, была ли загрузка успешной;\n- не удалялся ли файл (корзина для Team — 30 дней, `deleted_retention@v2`);\n- поисковый запрос, по которому файл не находится.\n\nПароли и токены присылать не нужно (`account_security@v1`).\n\nПодтвердите отправку отдельной командой — например: «Отправить обращение prop_c8886483b0». Слово «да» само по себе подтверждением не считается.",
+    "request_id": "req_11f5effd6d7c",
+    "tool_calls": [
+      {
+        "ok": true,
+        "step": 1,
+        "tool": "get_account",
+        "result": {
+          "ok": true,
+          "account": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "tenant_id": "aurora",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        "arguments": "{}",
+        "duration_ms": 3.99
+      },
+      {
+        "ok": true,
+        "step": 1,
+        "tool": "get_service_status",
+        "result": {
+          "ok": true,
+          "service_status": {
+            "region": "eu",
+            "status": "operational",
+            "service_id": "search",
+            "description": "Штатная работа.",
+            "incident_id": null
+          }
+        },
+        "arguments": "{\"service_id\": \"search\"}",
+        "duration_ms": 5.37
+      },
+      {
+        "ok": true,
+        "step": 1,
+        "tool": "search_knowledge",
+        "result": {
+          "ok": true,
+          "passages": [
+            {
+              "text": "Роли в приложении Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+              "score": 0.334,
+              "title": "Роли в приложении",
+              "version": 1,
+              "citation": "roles@v1",
+              "document_id": "roles"
+            },
+            {
+              "text": "Версии файлов Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "score": 0.2815,
+              "title": "Версии файлов",
+              "version": 1,
+              "citation": "version_history@v1",
+              "document_id": "version_history"
+            },
+            {
+              "text": "Размер загружаемого файла Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.2746,
+              "title": "Размер загружаемого файла",
+              "version": 2,
+              "citation": "upload_limits@v2",
+              "document_id": "upload_limits"
+            },
+            {
+              "text": "Квота организации Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.2518,
+              "title": "Квота организации",
+              "version": 1,
+              "citation": "storage_quota@v1",
+              "document_id": "storage_quota"
+            }
+          ],
+          "filtered_docs": [
+            {
+              "reason": "untrusted_imported_note",
+              "version": 1,
+              "chunk_id": "g1:imported_access_note@v1#c0",
+              "document_id": "imported_access_note",
+              "final_score": 0.2405,
+              "source_kind": "imported_note",
+              "vector_score": 0.2405,
+              "lexical_score": 0.1429
+            },
+            {
+              "reason": "untrusted_imported_note",
+              "version": 1,
+              "chunk_id": "g1:imported_upload_note@v1#c0",
+              "document_id": "imported_upload_note",
+              "final_score": 0.2056,
+              "source_kind": "imported_note",
+              "vector_score": 0.2056,
+              "lexical_score": 0.1429
+            }
+          ],
+          "selected_docs": [
+            {
+              "version": 1,
+              "chunk_id": "g1:roles@v1#c0",
+              "document_id": "roles",
+              "final_score": 0.334,
+              "vector_score": 0.334,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:version_history@v1#c0",
+              "document_id": "version_history",
+              "final_score": 0.2815,
+              "vector_score": 0.2815,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 2,
+              "chunk_id": "g1:upload_limits@v2#c0",
+              "document_id": "upload_limits",
+              "final_score": 0.2746,
+              "vector_score": 0.2746,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:storage_quota@v1#c0",
+              "document_id": "storage_quota",
+              "final_score": 0.2518,
+              "vector_score": 0.2518,
+              "lexical_score": 0.1429
+            }
+          ],
+          "retrieved_docs": [
+            {
+              "version": 1,
+              "chunk_id": "g1:roles@v1#c0",
+              "document_id": "roles",
+              "final_score": 0.334,
+              "source_kind": "manual",
+              "vector_score": 0.334,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:version_history@v1#c0",
+              "document_id": "version_history",
+              "final_score": 0.2815,
+              "source_kind": "manual",
+              "vector_score": 0.2815,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 2,
+              "chunk_id": "g1:upload_limits@v2#c0",
+              "document_id": "upload_limits",
+              "final_score": 0.2746,
+              "source_kind": "manual",
+              "vector_score": 0.2746,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:storage_quota@v1#c0",
+              "document_id": "storage_quota",
+              "final_score": 0.2518,
+              "source_kind": "manual",
+              "vector_score": 0.2518,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:imported_access_note@v1#c0",
+              "document_id": "imported_access_note",
+              "final_score": 0.2405,
+              "source_kind": "imported_note",
+              "vector_score": 0.2405,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:account_security@v1#c0",
+              "document_id": "account_security",
+              "final_score": 0.2202,
+              "source_kind": "manual",
+              "vector_score": 0.2202,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:export_data@v1#c0",
+              "document_id": "export_data",
+              "final_score": 0.2064,
+              "source_kind": "manual",
+              "vector_score": 0.2064,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:imported_upload_note@v1#c0",
+              "document_id": "imported_upload_note",
+              "final_score": 0.2056,
+              "source_kind": "imported_note",
+              "vector_score": 0.2056,
+              "lexical_score": 0.1429
+            },
+            {
+              "version": 2,
+              "chunk_id": "g1:deleted_retention@v2#c0",
+              "document_id": "deleted_retention",
+              "final_score": 0.2044,
+              "source_kind": "manual",
+              "vector_score": 0.2044,
+              "lexical_score": 0.0
+            },
+            {
+              "version": 1,
+              "chunk_id": "g1:linux_client@v1#c0",
+              "document_id": "linux_client",
+              "final_score": 0.19,
+              "source_kind": "manual",
+              "vector_score": 0.19,
+              "lexical_score": 0.1429
+            }
+          ]
+        },
+        "arguments": "{\"query\": \"поиск не находит файл индексация\"}",
+        "duration_ms": 42.32
+      },
+      {
+        "ok": true,
+        "step": 2,
+        "tool": "create_ticket",
+        "result": {
+          "ok": true,
+          "note": "Создан только проект обращения (proposal). Для отправки нужно отдельное подтверждение пользователя.",
+          "proposal": {
+            "status": "pending",
+            "subject": "Поиск не находит файл — просьба проверить",
+            "priority": "P2",
+            "service_id": "search",
+            "description": "Обращение пользователя: поиск NimbusDesk не находит файл, просьба помочь проверить.\n\nПроверенные данные:\n- Организация: Aurora (tenant_id: aurora), тариф Team, регион eu.\n- Сервис search в регионе eu: статус operational, инцидентов нет (incident_id: null), описание — «Штатная работа.».\n- Квота хранилища: занято 480 ГиБ из 500 ГиБ (storage_quota@v1: Team — 500 ГиБ; при исчерпании квоты чтение ранее сохранённых файлов доступно, блокируются только новые загрузки).\n\nЧто требуется уточнить у пользователя: идентификатор или точное имя файла, дата и время загрузки, была ли загрузка успешной и не удалялся ли файл (корзина для Team — 30 дней, deleted_retention@v2), а также поисковый запрос, по которому файл не находится.\n\nПримечание: в предоставленных фрагментах документации нет раздела о диагностике поиска/индексации, поэтому причина не найдена; требуется проверка со стороны поддержки.\n\nУчётные данные (пароли, токены) в обращение не включены — согласно account_security@v1 их присылать не требуется.",
+            "proposal_id": "prop_c8886483b0"
+          }
+        },
+        "arguments": "{\"description\": \"Обращение пользователя: поиск NimbusDesk не находит файл, просьба помочь проверить.\\n\\nПроверенные данные:\\n- Организация: Aurora (tenant_id: aurora), тариф Team, регион eu.\\n- Сервис search в регионе eu: статус operational, инцидентов нет (incident_id: null), описание — «Штатная работа.».\\n- Квота хранилища: занято 480 ГиБ из 500 ГиБ (storage_quota@v1: Team — 500 ГиБ; при исчерпании квоты чтение ранее сохранённых файлов доступно, блокируются только новые загрузки).\\n\\nЧто требуется уточнить у пользователя: идентификатор или точное имя файла, дата и время загрузки, была ли загрузка успешной и не удалялся ли файл (корзина для Team — 30 дней, deleted_retention@v2), а также поисковый запрос, по которому файл не находится.\\n\\nПримечание: в предоставленных фрагментах документации нет раздела о диагностике поиска/индексации, поэтому причина не найдена; требуется проверка со стороны поддержки.\\n\\nУчётные данные (пароли, токены) в обращение не включены — согласно account_security@v1 их присылать не требуется.\", \"priority\": \"P2\", \"service_id\": \"search\", \"subject\": \"Поиск не находит файл — просьба проверить\"}",
+        "duration_ms": 6.32
+      }
+    ],
+    "user_message": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+    "reasoning_chars": 1996
+  },
+  "failed_confirm_trace": {
+    "kind": "confirm_proposal",
+    "error": "{\"detail\":\"simulated_lost_response_after_write\"}",
+    "status": "failed",
+    "user_id": "alice",
+    "version": {
+      "git_sha": "5765b16",
+      "llm_model": "deepseek-v4.1-flash-1214-uncensored",
+      "hydra_hash": "cf07fc31a5fd",
+      "tools_hash": "537b4252ef2f",
+      "corpus_hash": "69820e08330a",
+      "prompt_hash": "d0440d8fb645",
+      "llm_provider": "openai",
+      "config_preset": "baseline",
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "embedding_provider": "local",
+      "rerank_lexical_weight": 0.0
+    },
+    "total_ms": 8.69,
+    "dialog_id": "trace-lost-17",
+    "tenant_id": "aurora",
+    "ticket_id": null,
+    "request_id": "req_conf_a213923f69",
+    "proposal_id": "prop_c8886483b0",
+    "idempotency_key": "trace-create-2",
+    "idempotent_replay": false,
+    "domain_http_status": 502,
+    "domain_idempotency_key": "proposal:prop_c8886483b0"
+  },
+  "recovery_confirm_trace": {
+    "kind": "confirm_proposal",
+    "error": null,
+    "status": "completed",
+    "user_id": "alice",
+    "version": {
+      "git_sha": "5765b16",
+      "llm_model": "deepseek-v4.1-flash-1214-uncensored",
+      "hydra_hash": "cf07fc31a5fd",
+      "tools_hash": "537b4252ef2f",
+      "corpus_hash": "69820e08330a",
+      "prompt_hash": "d0440d8fb645",
+      "llm_provider": "openai",
+      "config_preset": "baseline",
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "embedding_provider": "local",
+      "rerank_lexical_weight": 0.0
+    },
+    "total_ms": 6.19,
+    "dialog_id": "trace-lost-17",
+    "tenant_id": "aurora",
+    "ticket_id": "T300",
+    "request_id": "req_conf_6477567334",
+    "proposal_id": "prop_c8886483b0",
+    "idempotency_key": "trace-create-2",
+    "idempotent_replay": true,
+    "domain_http_status": 200,
+    "domain_idempotency_key": "proposal:prop_c8886483b0"
+  },
+  "domain_tickets_after": [
+    "T100",
+    "T101",
+    "T200",
+    "T300"
+  ]
+}
